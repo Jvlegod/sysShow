@@ -553,3 +553,25 @@ tr:last-child td {
     grid-template-columns: 1fr;
   }
 }
+
+.realtime-view {
+  grid-template-columns: minmax(0, 1.35fr) minmax(380px, 0.65fr);
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+.log-line.warn {
+  color: #fde68a;
+}
+
+.log-line.error {
+  color: #fca5a5;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

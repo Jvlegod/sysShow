@@ -3,8 +3,8 @@
 `sysShow` is a Vite + React dashboard for `sysDetector`.
 
 It connects to the `sysDetector-server` HTTP API and displays service health,
-process monitor rules, tracked processes, file-system events, and a lightweight
-activity trend.
+process monitor rules, tracked processes, file-system events, realtime log panels,
+and a lightweight activity trend.
 
 ## API dependency
 
@@ -43,3 +43,17 @@ npm run build
 - `GET /api/v1/fs/events`
 - `POST /api/v1/proc/{id}/start`
 - `POST /api/v1/proc/{id}/stop`
+
+## Realtime refresh
+
+The dashboard polls the sysDetector API every 3 seconds by default. Override it
+with `VITE_SYSDETECTOR_REFRESH_MS` in `.env.local`.
+
+## Project structure
+
+- `src/api` - sysDetector HTTP API client
+- `src/hooks` - realtime dashboard data hooks
+- `src/types` - shared TypeScript contracts
+- `src/utils` - API-to-UI transformers
+- `src/components` - reusable visual components
+- `src/pages` - top-level dashboard views
